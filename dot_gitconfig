@@ -1,0 +1,10 @@
+[user]
+	email = shehel@live.com
+	name = Shehel Yoosuf
+[safe]
+	directory = *
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

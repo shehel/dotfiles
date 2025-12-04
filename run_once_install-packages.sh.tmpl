@@ -1,0 +1,23 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+
+# 1. Install Native Packages
+# We use --needed to skip packages that are already installed
+echo "Installing Native Packages..."
+sudo pacman -S --needed - < {{ .chezmoi.sourceDir }}/dot_config/pkg-lists/native_packages.txt
+
+# 2. Install AUR Helper (paru or yay) if not present
+# Change 'yay' to 'paru' if you prefer
+if ! command -v yay &> /dev/null; then
+    echo "Installing yay..."
+    sudo pacman -S --needed --noconfirm base-devel git
+    git clone https://aur.archlinux.org/yay.git /tmp/yay
+    (cd /tmp/yay && makepkg -si --noconfirm)
+    rm -rf /tmp/yay
+fi
+
+# 3. Install AUR Packages
+echo "Installing AUR Packages..."
+yay -S --needed --noconfirm - < {{ .chezmoi.sourceDir }}/dot_config/pkg-lists/aur_packages.txt
+
+{{ end -}}
